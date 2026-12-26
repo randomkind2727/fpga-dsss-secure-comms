@@ -1,0 +1,16 @@
+# =============================================================================
+# Yosys Open-Source Synthesis Script
+# Project: fpga-dsss-secure-comms
+# Note:    Reports generic gate/FF counts (and Xilinx-7 LUT/FF mapping via
+#          synth_xilinx -noiopad) as open-source synthesis estimates.
+#          NOT Vivado post-implementation timing (WNS/TNS) or hardware utilization.
+# =============================================================================
+
+# Synthesize individual key blocks + full top-level
+read_verilog rtl/rst_sync.v rtl/async_fifo_cdc.v rtl/crc16_ccitt.v rtl/aes128_core.v rtl/conv_fec_enc.v rtl/viterbi_dec_hard.v rtl/dsss_spreader.v rtl/dsss_despreader.v rtl/tactical_link_top.v
+
+# Check hierarchy and lint across full top
+hierarchy -check -top tactical_link_top
+proc; opt; memory; opt
+synth -top tactical_link_top -flatten
+stat -top tactical_link_top

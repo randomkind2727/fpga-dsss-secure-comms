@@ -1,0 +1,24 @@
+# Simulation artifacts
+sim/*.vvp
+sim/*.vcd
+sim/*.fst
+sim/obj_dir/
+*.vcd
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Vivado build/temp outputs
+*.jou
+*.log
+*.str
+.Xil/
+vivado_pid*.zip
+*.dcp
+*.bit
+
+# OS artifacts
+.DS_Store
+Thumbs.db

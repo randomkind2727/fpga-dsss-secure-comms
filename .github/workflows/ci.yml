@@ -1,0 +1,31 @@
+name: FPGA DSSS Secure Comms CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install EDA & Python tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog verilator yosys python3-numpy python3-scipy python3-matplotlib
+
+      - name: Verilator lint (-Wall)
+        run: make lint
+
+      - name: Run Icarus Verilog self-checking testbenches
+        run: make sim
+
+      - name: Run Yosys synthesis report
+        run: yosys -s scripts/synth_yosys.ys
+
+      - name: Run Python BER & anti-jam analysis
+        run: make ber
